@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema Blockchain</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <h1>&#9932; Sistema Blockchain Transaccional</h1>
+  <span id="srv">● Conectando...</span>
+</header>
+
+<div class="grid">
+
+  <!-- ══════════════════════════════
+       INTERFAZ 1 — ENVÍO
+  ══════════════════════════════ -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-head-top">
+        <span class="badge badge-s">INTERFAZ 1</span>
+        <div>
+          <div class="ptitle">Interfaz de Envío</div>
+          <div class="psub">db_envios.sqlite</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="sec">Datos del emisor</div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Primer nombre *</label>
+          <input id="n1" type="text" placeholder="Juan" oninput="preview()"/>
+        </div>
+        <div class="field">
+          <label>Segundo nombre</label>
+          <input id="n2" type="text" placeholder="Carlos" class="opt" oninput="preview()"/>
+          <span class="hint">Vacío → 0 en las iniciales</span>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Primer apellido *</label>
+          <input id="a1" type="text" placeholder="Pérez" oninput="preview()"/>
+        </div>
+        <div class="field">
+          <label>Segundo apellido</label>
+          <input id="a2" type="text" placeholder="Díaz" class="opt" oninput="preview()"/>
+          <span class="hint">Vacío → 0 en las iniciales</span>
+        </div>
+      </div>
+
+      <div class="sec">Transacción</div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Cantidad de monedas *</label>
+          <input id="monto" type="number" placeholder="250" min="1" oninput="preview()"/>
+        </div>
+        <div class="field">
+          <label>País *</label>
+          <select id="pais" onchange="preview()"></select>
+        </div>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-lbl">PAQUETE BLOCKCHAIN</div>
+        <div class="pkg-val" id="pkg-val">— completa los campos —</div>
+      </div>
+
+      <button class="btn btn-blue" onclick="enviar()">&#9654; Enviar transacción</button>
+
+      <div class="field">
+        <label>Terminal</label>
+        <div class="term" id="term1">
+          <span class="tl cd"># Interfaz 1 lista.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="db-zone">
+      <div class="db-head">
+        <span>DB 1 — SQLite · Envíos</span>
+        <button onclick="loadDB1()">↻ Actualizar</button>
+      </div>
+      <div id="db1"><div class="empty">Sin registros.</div></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       INTERFAZ 2 — RECEPCIÓN
+  ══════════════════════════════ -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-head-top">
+        <span class="badge badge-r">INTERFAZ 2</span>
+        <div>
+          <div class="ptitle">Interfaz de Recepción</div>
+          <div class="psub">MongoDB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="sec">Ingresar paquete recibido</div>
+
+      <div class="field">
+        <label>Número Bitcoin</label>
+        <div class="dec-row">
+          <input id="pkg-in" type="text" placeholder="Ej: 582JCPD250COL"/>
+          <button class="dec-btn" onclick="decodificar()">Decodificar</button>
+        </div>
+        <span class="hint">Copia el paquete de la Interfaz 1 y pégalo aquí</span>
+      </div>
+
+      <div id="result" class="hidden">
+        <div class="sec">Información decodificada</div>
+
+        <div class="info">
+          <div class="info-row">
+            <span class="info-key">Usuario emisor:</span>
+            <span class="info-val" id="r-nombre">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Cantidad recibida:</span>
+            <span class="info-val" id="r-monto">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">País de origen:</span>
+            <span class="info-val" id="r-pais">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Paquete:</span>
+            <span class="info-val mono" id="r-pkg">—</span>
+          </div>
+        </div>
+
+        <div class="estado e-wait" id="estado">Sin verificar</div>
+
+        <button class="btn btn-green" id="btn-ok" disabled onclick="confirmar()">
+          &#10003; Confirmar recepción
+        </button>
+      </div>
+    </div>
+
+    <div class="db-zone">
+      <div class="db-head">
+        <span>DB 2 — MongoDB · Recepciones</span>
+        <button onclick="loadDB2()">↻ Actualizar</button>
+      </div>
+      <div id="db2"><div class="empty">Sin registros.</div></div>
+    </div>
+  </div>
+
+</div><!-- .grid -->
+
+<script src="script.js"></script>
+</body>
+</html>
