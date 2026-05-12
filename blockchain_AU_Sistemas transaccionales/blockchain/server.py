@@ -1,22 +1,3 @@
-"""
-SERVIDOR BACKEND — SISTEMA BLOCKCHAIN TRANSACCIONAL
-====================================================
-
-BASE DE DATOS 1 → SQLite  (db_envios.sqlite)      ← Registro de ENVÍOS
-BASE DE DATOS 2 → MongoDB (blockchain_db)          ← Registro de RECEPCIONES
-
-Por qué dos tecnologías distintas:
-  • SQLite   = base de datos RELACIONAL (tablas, filas, SQL estándar)
-  • MongoDB  = base de datos NoSQL      (documentos JSON, sin esquema fijo)
-
-Requisitos:
-  pip install flask flask-cors pymongo
-  MongoDB Community Server corriendo en localhost:27017
-
-Ejecutar: python server.py
-URL:      http://localhost:5000
-"""
-
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import sqlite3, unicodedata, re
